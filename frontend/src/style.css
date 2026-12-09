@@ -1,0 +1,70 @@
+@font-face {
+    font-family: 'Inter';
+    src: url('/assets/fonts/inter/inter.woff2') format('woff2');
+    font-weight: 300 700;
+    font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    * {
+        font-family: 'Inter', sans-serif;
+    }
+
+    body {
+        @apply bg-slate-50 text-slate-900 antialiased;
+    }
+}
+
+@layer components {
+    .card-modern {
+        @apply bg-white border border-slate-200 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300;
+    }
+
+    .btn-primary {
+        @apply px-6 py-2.5 rounded-lg font-medium transition-all duration-200;
+        @apply bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800 shadow-sm hover:shadow;
+    }
+
+    .btn-secondary {
+        @apply px-6 py-2.5 rounded-lg font-medium transition-all duration-200;
+        @apply bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 hover:text-slate-900 shadow-sm;
+    }
+
+    .btn-success {
+        @apply px-6 py-2.5 rounded-lg font-medium transition-all duration-200;
+        @apply bg-emerald-600 text-white hover:bg-emerald-700 active:bg-emerald-800 shadow-sm hover:shadow;
+    }
+
+    .input-modern {
+        @apply w-full px-4 py-2.5 rounded-lg border border-slate-300 bg-white;
+        @apply focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all duration-200;
+        @apply text-slate-900 placeholder-slate-400;
+    }
+
+    .select-modern {
+        @apply w-full px-4 py-2.5 rounded-lg border border-slate-300 bg-white;
+        @apply focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all duration-200;
+        @apply text-slate-900;
+    }
+
+    .nav-link {
+        @apply text-slate-600 hover:text-blue-600 font-medium transition-colors duration-200;
+    }
+
+    .nav-link-active {
+        @apply text-blue-600 font-semibold;
+    }
+}
+
+@layer utilities {
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+}

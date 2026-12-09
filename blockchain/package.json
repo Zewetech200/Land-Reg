@@ -1,0 +1,14 @@
+{
+    "name": "land-reg-blockchain",
+    "version": "1.0.0",
+    "description": "Smart contracts for Land Registry",
+    "scripts": {
+        "test": "hardhat test",
+        "compile": "hardhat compile",
+        "deploy": "hardhat run scripts/deploy.js"
+    },
+    "devDependencies": {
+        "hardhat": "^2.19.0",
+        "@nomicfoundation/hardhat-toolbox": "^4.0.0"
+    }
+}

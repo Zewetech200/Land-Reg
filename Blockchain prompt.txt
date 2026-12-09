@@ -1,0 +1,97 @@
+Here is a highly detailed, structured prompt you can use. This prompt is engineered to trigger an AI (like ChatGPT, Claude, or Copilot) to generate the *exact* system described in your `BUILD_SUMMARY.txt` and `PROJECT_STRUCTURE.txt` files, while ensuring the specific requirements for Ndola, MetaMask, and your database are met.
+
+-----
+
+### 📋 The Master Prompt
+
+**(Copy and paste this into your AI tool)**
+
+**Role:** You are a Senior Full-Stack Web3 Developer specializing in Hybrid Blockchain Systems (Web2 + Web3).
+
+**Objective:** Build a comprehensive Land Registration System for the city of Ndola, Zambia. The system must combine a **Vue 3 frontend** with a **Solidity smart contract** backend, using **Ganache** for the local blockchain and **MetaMask** for authentication. Additionally, it requires a **Web2 database** to store off-chain user profile data (names, phone numbers, emails) while keeping land ownership data immutable on the blockchain.
+
+**Tech Stack:**
+
+  * **Frontend:** Vue 3, Vite, Tailwind CSS, Ethers.js (v6).
+  * **Blockchain:** Solidity (v0.8+), Hardhat, Ganache (Localhost:8545).
+  * **Backend/Database:** Node.js + Express with MongoDB (or PostgreSQL) for user data.
+  * **Wallet:** MetaMask.
+
+**System Architecture & Roles:**
+
+1.  **Admin (Ndola Land Officer):** Monitors all activity, verifies disputes, and manages the system.
+2.  **Seller:** Can register land plots (uploads details), view their properties, and approve sale requests.
+3.  **Buyer:** Can search verified land, request to purchase, and transfer funds via MetaMask.
+
+**Specific Deliverables (Step-by-Step):**
+
+**1. Smart Contract (`LandRegistry.sol`)**
+Write a robust Solidity contract containing:
+
+  * **Structs:** `Land` (id, location, area, price, owner, isRegistered) and `User` (walletAddress, role).
+  * **Mappings:** To track ownership history and user roles.
+  * **Functions:**
+      * `registerLand(string location, uint256 cost)`: Mint a new land token/record.
+      * `buyLand(uint256 landId)`: Payable function to transfer ownership and funds to the seller.
+      * `transferOwnership()`: Secure transfer logic.
+      * `isUserVerified()`: Check if a user is valid.
+  * **Events:** Emit logs for `LandRegistered`, `LandSold`, and `NewUser`.
+
+**2. The Web2 Database (User Data)**
+
+  * Create a schema for `Users` to store "Soft Data" that doesn't need to be on-chain: `Real Name`, `Phone Number` (Zambian format), `Email`, and `National Registration Card (NRC) Number`.
+  * Link this database to the blockchain via the user's **Wallet Address**.
+
+**3. Frontend Interface (Vue 3 + Tailwind)**
+Create a modern, clean interface with the following pages:
+
+  * **Landing Page:** "Ndola Land Registry" with a prominent "Connect Wallet" button.
+  * **Dashboard:** Changes based on user role (Admin/Seller/Buyer).
+  * **Marketplace/Search:** A grid view of available land plots with filters for location (e.g., "Masala", "Northrise").
+  * **Registration Form:** Inputs for Land Location, Size, Price, and Image URL.
+
+**4. Integration Logic**
+
+  * Provide the `ethers.js` code to connect MetaMask to the Ganache network.
+  * Ensure the app detects if the user is on the wrong network and prompts a switch.
+
+**Constraints & Style:**
+
+  * Code must be production-ready and well-commented.
+  * UI must be responsive (mobile-friendly).
+  * Error handling: Show clear alerts if a transaction fails (e.g., "Insufficient Funds" or "User Rejected Request").
+
+**Output Request:**
+Please start by generating the **Project Structure** and the **Smart Contract code** first. Once confirmed, proceed to the Frontend code.
+
+-----
+
+### 💡 Why this prompt works (Based on your files)
+
+1.  **"Vue 3 + Vite + Hardhat"**: I selected this stack because your `BUILD_SUMMARY.txt` explicitly lists it as the "Build Complete" stack (Option 3). It is faster and lighter than the Next.js option mentioned in `research.txt`.
+2.  **"Ndola Specifics"**: I added references to "NRC Number" and local locations (Masala, Northrise) to ensure the AI tailors the UI labels for your specific use case.
+3.  **The "Hybrid" Requirement**: You asked for a database for user data. The prompt explicitly separates **On-chain data** (Ownership, Price, Land ID) from **Off-chain data** (Phone numbers, Names). This is the standard "Web3 + Web2" architecture.
+4.  **Ganache/MetaMask**: The prompt enforces the use of `localhost:8545` and `ethers.js`, ensuring the code generated matches your local environment setup.
+
+### 📂 Suggested File Structure (for your reference)
+
+When the AI starts generating code, ensure it matches this structure from your `PROJECT_STRUCTURE.txt`:
+
+```text
+/land-registry-ndola
+  /contracts
+     LandRegistry.sol
+     deploy.js
+  /backend (The new Web2 part)
+     server.js
+     /models (UserSchema.js)
+  /frontend (Vue 3)
+     /src
+       /components
+         NavBar.vue
+         LandCard.vue
+       /views
+         AdminDashboard.vue
+         Marketplace.vue
+       App.vue
+```
