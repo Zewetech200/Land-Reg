@@ -1,6 +1,6 @@
 # Ndola Land Registry — Blockchain-Powered Land Management
 
-A full-stack, decentralized **Land Registry** platform built for transparent, tamper-resistant land record management, title verification, and ownership transfers.
+A full-stack, decentralized **Land Registry** platform built for transparent, tamper-resistant land record management, title verification, and ownership transfers in Ndola City.
 
 ---
 
@@ -14,26 +14,29 @@ A full-stack, decentralized **Land Registry** platform built for transparent, ta
 
 ---
 
-## App Preview
+## App Screenshots
 
+### 1. Landing Portal & Value Proposition
 <p align="center">
-  <img src="Land%20images/Land%201.png" alt="Ndola Land Registry - View 1" width="48%" />
-  <img src="Land%20images/Land%202.png" alt="Ndola Land Registry - View 2" width="48%" />
+  <img src="docs/screenshots/01-landing-hero.jpg" alt="Ndola Land Registry - Landing Hero" width="48%" />
+  <img src="docs/screenshots/02-features.jpg" alt="Why Choose Digital Registry" width="48%" />
 </p>
+
+### 2. Wallet-Linked Registration & Ministry Admin Approval
 <p align="center">
-  <img src="Land%20images/Land%203.png" alt="Ndola Land Registry - View 3" width="48%" />
-  <img src="Land%20images/Land%204.png" alt="Ndola Land Registry - View 4" width="48%" />
+  <img src="docs/screenshots/03-register.png" alt="Create Account with Wallet Address" width="48%" />
+  <img src="docs/screenshots/04-admin-dashboard.png" alt="Ministry of Lands Admin Dashboard" width="48%" />
 </p>
+
+### 3. Buyer & Seller Dashboards
 <p align="center">
-  <img src="Land%20images/Land%205.png" alt="Ndola Land Registry - View 5" width="48%" />
-  <img src="Land%20images/Land%206.png" alt="Ndola Land Registry - View 6" width="48%" />
+  <img src="docs/screenshots/05-buyer-dashboard.png" alt="Buyer Dashboard" width="48%" />
+  <img src="docs/screenshots/06-seller-dashboard.jpg" alt="Seller Dashboard" width="48%" />
 </p>
+
+### 4. Property Marketplace & MetaMask Checkout
 <p align="center">
-  <img src="Land%20images/Land%207.png" alt="Ndola Land Registry - View 7" width="48%" />
-  <img src="Land%20images/Land%208.png" alt="Ndola Land Registry - View 8" width="48%" />
-</p>
-<p align="center">
-  <img src="Land%20images/Land%209.png" alt="Ndola Land Registry - View 9" width="60%" />
+  <img src="docs/screenshots/07-marketplace-metamask.jpg" alt="Property Marketplace with MetaMask Confirmation" width="75%" />
 </p>
 
 ---
@@ -42,11 +45,12 @@ A full-stack, decentralized **Land Registry** platform built for transparent, ta
 
 ```text
 Land Reg/
-├── frontend/       # Vue 3 + TypeScript + Vite + Tailwind CSS
-├── backend/        # Express + SQLite3 API server
-├── blockchain/     # Hardhat smart contracts & deployment scripts
-├── Land images/    # Application screenshots & sample land assets
-└── schema.sql      # SQLite database schema
+├── frontend/          # Vue 3 + TypeScript + Vite + Tailwind CSS
+├── backend/           # Express + SQLite3 API server
+├── blockchain/        # Hardhat smart contracts & deployment scripts
+├── docs/screenshots/  # Application UI screenshots
+├── Land images/       # Sample land & document assets
+└── schema.sql         # SQLite database schema
 ```
 
 ---
